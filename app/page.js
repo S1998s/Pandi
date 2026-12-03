@@ -387,8 +387,11 @@ export default function Home() {
 							<p className="pill">Same-Day Visit Available in Chennai</p>
 							<h1>Washing Machine Repair at Home by Wash Fix Service</h1>
 							<p>
-								Quick diagnosis, transparent price, and skilled technicians for
-								all major brands. Simple process. Fast response. Reliable repair.
+								Looking for reliable washing machine repair in Chennai?
+                                Wash Fix Service provides doorstep washing machine repair
+                                for front-load and top-load machines across major brands.
+                                Get expert diagnosis, transparent pricing, and convenient
+                                home service. Call or WhatsApp us today to book your repair.
 							</p>
 							<div className="hero-cta">
 								<a
