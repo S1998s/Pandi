@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import SiteFooter from "./components/site-footer";
+import SiteHeader from "./components/site-header";
 
 const areas = [
 	"T. Nagar",
@@ -195,7 +197,6 @@ const brandLogos = [
 ];
 
 export default function Home() {
-	const [menuOpen, setMenuOpen] = useState(false);
 	const [showAllAreas, setShowAllAreas] = useState(false);
 	const [submitted, setSubmitted] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -305,80 +306,7 @@ export default function Home() {
 
 	return (
 		<>
-			<header className="site-header" id="top">
-				<div className="container header-inner">
-					<a
-						className="brand"
-						href="#top"
-						aria-label="Wash Fix Service Chennai Home"
-					>
-						<Image
-							src="/images/WashFixLogoLatest.jpeg"
-							alt="Wash Fix Service Chennai logo"
-							className="brand-logo"
-							width={148}
-							height={44}
-							priority
-						/>
-						<span className="brand-name">Wash Fix Service Chennai</span>
-					</a>
-
-					<nav className="desktop-nav" aria-label="Primary navigation">
-						<a href="#services">Services</a>
-						<a href="#issues">Problems</a>
-						<a href="#service-areas">Areas</a>
-						<a href="#contact">Contact</a>
-					</nav>
-
-					<div className="header-actions">
-						<a
-							className="btn btn-primary"
-							href={whatsappUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Book on WhatsApp
-						</a>
-						<button
-							className="menu-toggle"
-							type="button"
-							aria-label="Open menu"
-							aria-expanded={menuOpen}
-							onClick={() => setMenuOpen((v) => !v)}
-						>
-							<span></span>
-							<span></span>
-							<span></span>
-						</button>
-					</div>
-				</div>
-
-				<div
-					className={`mobile-menu ${menuOpen ? "open" : ""}`}
-					aria-hidden={!menuOpen}
-				>
-					<a href="#services" onClick={() => setMenuOpen(false)}>
-						Services
-					</a>
-					<a href="#issues" onClick={() => setMenuOpen(false)}>
-						Problems
-					</a>
-					<a href="#service-areas" onClick={() => setMenuOpen(false)}>
-						Areas
-					</a>
-					<a href="#contact" onClick={() => setMenuOpen(false)}>
-						Contact
-					</a>
-					<a
-						className="btn btn-primary"
-						href={whatsappUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Book on WhatsApp
-					</a>
-				</div>
-			</header>
+			<SiteHeader isHome />
 
 			<main id="main-content">
 				<section className="hero">
@@ -742,31 +670,7 @@ export default function Home() {
 				</section>
 			</main>
 
-			<footer className="site-footer">
-				<div className="container footer-inner">
-					<div className="footer-brand">
-						<Image
-							src="/images/WashFixLogoLatest.jpeg"
-							alt="Wash Fix Service Chennai"
-							width={148}
-							height={44}
-							className="footer-logo"
-						/>
-						<strong>Wash Fix Service Chennai</strong>
-						<p>Trusted doorstep washing machine repair.</p>
-					</div>
-
-					<nav className="footer-links" aria-label="Footer navigation">
-						<a href="#services">Services</a>
-						<span aria-hidden="true"></span>
-						<a href="#service-areas">Service Areas</a>
-						<span aria-hidden="true"></span>
-						<a href="#contact">Contact</a>
-					</nav>
-
-					<p className="footer-copyright">© 2026 Wash Fix Service Chennai</p>
-				</div>
-			</footer>
+			<SiteFooter isHome />
 
 			<div className="floating-cta" role="region" aria-label="Quick actions">
 				<a href="tel:+919445959685" className="btn btn-outline">
