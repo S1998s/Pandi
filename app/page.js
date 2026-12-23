@@ -2,138 +2,140 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import SiteFooter from "./components/site-footer";
+import SiteHeader from "./components/site-header";
 
 const areas = [
 	"T. Nagar",
-    "Nungambakkam",
-    "Mylapore",
-    "Egmore",
-    "Central",
-    "Kilpauk",
-    "Chetput",
-    "Gopalapuram",
-    "Triplicane",
-    "Adyar",
-    "Besant Nagar",
-    "Velachery",
-    "Madipakam",
-    "Pallikarnai",
-    "Saidapet",
-    "Guindy",
-    "Thiruvanmiyur",
-    "Mandaveli",
-    "Nandanam",
-    "RA Puram (Raja Annamalaipuram)",
-    "Anna Nagar",
-    "Royapuram",
-    "Perambur",
-    "Tondiarpet",
-    "Vyasarpadi",
-    "Kolathur",
-    "Madhavaram",
-    "Ennore",
-    "West and Suburban Chennai",
-    "Ambattur",
-    "Porur",
-    "Kodambakkam",
-    "Vadapalani",
-    "Ashok Nagar",
-    "K.K. Nagar",
-    "Tambaram",
-    "Avadi",
-    "Vandaloor",
-    "Guduvancherry",
-    "Urapakam",
-    "Potheri",
-    "Maraimalainagar",
-    "Mahendra city",
-    "Kudrathur",
-    "Poonamalle",
-    "Pallavaram",
-    "Chrompet",
-    "Perungalathur",
-   "Vandaloor",
-   "Mudichur",
-   "Padapai",
-   "Kelambakam",
-   "Shollinganallur",
-   "Perunkudi",
-   "Thuraipakam",
-   "Neelankarai",
-   "Palavakam",
-   "Injampakam",
-   "Kottivakam",
-   "Thiruvanmayur",
-   "Pattinampakam",
-   "Panaiyur",
-   "Marina beach",
-   "Thomas mount",
-   "Ekkatuthangal",
-   "Meenambakam",
-   "Washermenpet",
-   "Thenampet",
-   "Maankadu",
-   "Kandigai",
-   "Melakottaiyur",
-   "Kovur",
-   "Valasaravakam",
-   "Thaiyur",
-   "Padur",
-   "Vettuvankanni",
-   "Koyambedu",
-   "Madhuravoyal",
-   "Thiruvetriyur",
-   "Thiruninravur",
-   "Thiruverkaadu",
-   "Medavakam",
-   "Selaiyur",
-   "Mappedu",
-   "Kaaranai",
-   "Puducherry",
-   "Kolapakam",
-   "Nedunkundram",
-   "Nerkundram",
-   "Madhananthapuram",
-   "Iyyanthangal",
-   "Villivakam",
-   "Paadi",
-   "Thalambur",
-    "Nanmangalam",
-   "Keerapakam",
-   "Kovilambakam",
-   "Jafferkhanpet",
-   "Keelkatalai",
-   "Nemilichery",
-   "Semacherry",
-   "Nungampakam",
-   "Valluvarkottam",
-   "Thiruporur",
-   "Alapakam",
-   "Ramapuram",
-   "Tharamani",
-   "Pammal",
-   "Hasthinapuram",
-   "Kattankulathur",
-   "Alwarpet",
-   "Navalur",
-   "Vengadamangalam",
-   "Rathinamangalam",
-   "Pattabiram",
-   "Aadhambakam",
-   "Puthupakam",
-   "Cosmocity",
-   "Perumpakam",
-   "Arumpakam",
-   "West mambalam",
-   "Nanganallur",
-   "Maadampakam",
-   "Thirumalisai",
-   "Kilpauk",
-   "Sirucheri",
-   "Mugalivakam",
-   "Gerugampakam",
-   "Rajakilpakam",
-   "Chithalapakam",
+	"Nungambakkam",
+	"Mylapore",
+	"Egmore",
+	"Central Chennai",
+	"Chetpet",
+	"Gopalapuram",
+	"Mandaveli",
+	"Nandanam",
+	"R.A. Puram (Raja Annamalaipuram)",
+	"Besant Nagar",
+	"Adyar",
+	"Thiruvanmiyur",
+	"Velachery",
+	"Madipakkam",
+	"Pallikaranai",
+	"Medavakkam",
+	"Kovilambakkam",
+	"Nanmangalam",
+	"Keelkattalai",
+	"Nanganallur",
+	"Adambakkam",
+	"Meenambakkam",
+	"St. Thomas Mount",
+	"Ekkatuthangal",
+	"Guindy",
+	"Saidapet",
+	"Teynampet",
+	"Alwarpet",
+	"Jafferkhanpet",
+	"Kottivakkam",
+	"Palavakkam",
+	"Neelankarai",
+	"Injambakkam",
+	"Vettuvankeni",
+	"Panaiyur",
+	"Pattinapakkam",
+	"Marina Beach",
+	"Taramani",
+	"Perungudi",
+	"Thoraipakkam",
+	"Sholinganallur",
+	"Semmancheri",
+	"Navalur",
+	"Padur",
+	"Siruseri",
+	"Kelambakkam",
+	"Thaiyur",
+	"Thalambur",
+	"Perumbakkam",
+	"Karapakkam",
+	"Thiruporur",
+	"Pudupakkam",
+	"Vengadamangalam",
+	"Rathinamangalam",
+	"Kandigai",
+	"Melakottaiyur",
+	"Mambakkam",
+	"Selaiyur",
+	"Rajakilpakkam",
+	"Chitlapakkam",
+	"Hasthinapuram",
+	"Pammal",
+	"Pallavaram",
+	"Chrompet",
+	"Nemilichery",
+	"Perungalathur",
+	"Vandalur",
+	"Mudichur",
+	"Tambaram",
+	"Urapakkam",
+	"Guduvanchery",
+	"Potheri",
+	"Kattankulathur",
+	"Maraimalai Nagar",
+	"Mahindra City",
+	"Padappai",
+	"Avadi",
+	"Pattabiram",
+	"Thiruninravur",
+	"Thirumazhisai",
+	"Poonamallee",
+	"Mangadu",
+	"Kundrathur",
+	"Kovur",
+	"Porur",
+	"Ramapuram",
+	"Moulivakkam",
+	"Gerugambakkam",
+	"Kolapakkam",
+	"Iyyappanthangal",
+	"Madanandapuram",
+	"Valasaravakkam",
+	"Alapakkam",
+	"Nerkundram",
+	"Madhuravoyal",
+	"Koyambedu",
+	"Anna Nagar",
+	"Arumbakkam",
+	"Kilpauk",
+	"Aminjikarai",
+	"Kodambakkam",
+	"Vadapalani",
+	"Ashok Nagar",
+	"K.K. Nagar",
+	"West Mambalam",
+	"Villivakkam",
+	"Padi",
+	"Ambattur",
+	"Kolathur",
+	"Madhavaram",
+	"Perambur",
+	"Vyasarpadi",
+	"Tondiarpet",
+	"Washermanpet",
+	"Royapuram",
+	"Triplicane",
+	"Thiruvottiyur",
+	"Ennore",
+	"Nedunkundram",
+	"Mappedu",
+	"Karanai",
+	"Puducherry",
+	"Cosmo City",
+	"West and Suburban Chennai",
+	"Valluvarkottam",
+	"Thiruverkaadu",
+	"Keerapakkam",
+	"Maadampakkam",
+	"Mugalivakkam",
 ];
 
 const services = [
@@ -200,7 +202,6 @@ const brandLogos = [
 ];
 
 export default function Home() {
-	const [menuOpen, setMenuOpen] = useState(false);
 	const [showAllAreas, setShowAllAreas] = useState(false);
 	const [submitted, setSubmitted] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -310,80 +311,7 @@ export default function Home() {
 
 	return (
 		<>
-			<header className="site-header" id="top">
-				<div className="container header-inner">
-					<a
-						className="brand"
-						href="#top"
-						aria-label="Wash Fix Service Chennai Home"
-					>
-						<Image
-							src="/images/WashFixLogoLatest.jpeg"
-							alt="Wash Fix Service Chennai logo"
-							className="brand-logo"
-							width={148}
-							height={44}
-							priority
-						/>
-						<span className="brand-name">Wash Fix Service Chennai</span>
-					</a>
-
-					<nav className="desktop-nav" aria-label="Primary navigation">
-						<a href="#services">Services</a>
-						<a href="#issues">Problems</a>
-						<a href="#service-areas">Areas</a>
-						<a href="#contact">Contact</a>
-					</nav>
-
-					<div className="header-actions">
-						<a
-							className="btn btn-primary"
-							href={whatsappUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Book on WhatsApp
-						</a>
-						<button
-							className="menu-toggle"
-							type="button"
-							aria-label="Open menu"
-							aria-expanded={menuOpen}
-							onClick={() => setMenuOpen((v) => !v)}
-						>
-							<span></span>
-							<span></span>
-							<span></span>
-						</button>
-					</div>
-				</div>
-
-				<div
-					className={`mobile-menu ${menuOpen ? "open" : ""}`}
-					aria-hidden={!menuOpen}
-				>
-					<a href="#services" onClick={() => setMenuOpen(false)}>
-						Services
-					</a>
-					<a href="#issues" onClick={() => setMenuOpen(false)}>
-						Problems
-					</a>
-					<a href="#service-areas" onClick={() => setMenuOpen(false)}>
-						Areas
-					</a>
-					<a href="#contact" onClick={() => setMenuOpen(false)}>
-						Contact
-					</a>
-					<a
-						className="btn btn-primary"
-						href={whatsappUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Book on WhatsApp
-					</a>
-				</div>
-			</header>
+			<SiteHeader isHome />
 
 			<main id="main-content">
 				<section className="hero">
@@ -747,31 +675,7 @@ export default function Home() {
 				</section>
 			</main>
 
-			<footer className="site-footer">
-				<div className="container footer-inner">
-					<div className="footer-brand">
-						<Image
-							src="/images/WashFixLogoLatest.jpeg"
-							alt="Wash Fix Service Chennai"
-							width={148}
-							height={44}
-							className="footer-logo"
-						/>
-						<strong>Wash Fix Service Chennai</strong>
-						<p>Trusted doorstep washing machine repair.</p>
-					</div>
-
-					<nav className="footer-links" aria-label="Footer navigation">
-						<a href="#services">Services</a>
-						<span aria-hidden="true"></span>
-						<a href="#service-areas">Service Areas</a>
-						<span aria-hidden="true"></span>
-						<a href="#contact">Contact</a>
-					</nav>
-
-					<p className="footer-copyright">© 2026 Wash Fix Service Chennai</p>
-				</div>
-			</footer>
+			<SiteFooter isHome />
 
 			<div className="floating-cta" role="region" aria-label="Quick actions">
 				<a href="tel:+919445959685" className="btn btn-outline">

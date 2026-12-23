@@ -1,5 +1,7 @@
 import { DM_Sans, Sora } from "next/font/google";
 import Script from "next/script";
+import JsonLd from "./components/json-ld";
+import { siteEmail, siteName, sitePhone, siteUrl } from "./lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -17,9 +19,42 @@ const sora = Sora({
 });
 
 export const metadata = {
-  title: "Wash Fix Service Chennai | Washing Machine Repair",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Wash Fix Service Chennai | Washing Machine Repair",
+    template: "%s | Wash Fix Service Chennai",
+  },
   description:
     "Wash Fix Service Chennai offers fast washing machine repair at your doorstep with same-day support and clear pricing.",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName,
+    title: "Wash Fix Service Chennai | Washing Machine Repair",
+    description:
+      "Wash Fix Service Chennai offers washing machine repair at your doorstep in Chennai.",
+    url: "/",
+    images: [
+      {
+        url: "/images/WashFixLogoLatest.jpeg",
+        alt: "Wash Fix Service Chennai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wash Fix Service Chennai | Washing Machine Repair",
+    description:
+      "Wash Fix Service Chennai offers washing machine repair at your doorstep in Chennai.",
+    images: ["/images/WashFixLogoLatest.jpeg"],
+  },
   icons: {
     icon: "/images/WashFixLogoLatest.jpeg?v=1",
     shortcut: "/images/WashFixLogoLatest.jpeg?v=1",
@@ -28,6 +63,31 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: siteName,
+        url: siteUrl,
+        logo: `${siteUrl}/images/WashFixLogoLatest.jpeg`,
+        telephone: sitePhone,
+        email: siteEmail,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: siteName,
+        url: siteUrl,
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+
   return (
     <html lang="en" className={`${dmSans.variable} ${sora.variable}`}>
       <head>
@@ -43,7 +103,10 @@ gtag('js', new Date());
 gtag('config', 'AW-18366938544');`}
         </Script>
       </head>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={structuredData} />
+        {children}
+      </body>
     </html>
   );
 }
