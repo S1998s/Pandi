@@ -131,6 +131,11 @@ const areas = [
 	"Puducherry",
 	"Cosmo City",
 	"West and Suburban Chennai",
+	"Valluvarkottam",
+	"Thiruverkaadu",
+	"Keerapakkam",
+	"Maadampakkam",
+	"Mugalivakkam",
 ];
 
 const services = [
